@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simple</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="p-8">
+        <h1>Test de Funciones JavaScript</h1>
+        <button onclick="showView('dashboard')" class="bg-blue-500 px-4 py-2 rounded mr-2">Dashboard</button>
+        <button onclick="openAddHotelModal()" class="bg-green-500 px-4 py-2 rounded mr-2">Agregar Hotel</button>
+        <button onclick="startFullScraping()" class="bg-purple-500 px-4 py-2 rounded">Scraping</button>
+        
+        <div id="test-output" class="mt-4 p-4 bg-gray-800 rounded"></div>
+    </div>
+
+    <script>
+        console.log('Script cargado correctamente');
+        
+        function showView(viewName) {
+            console.log('showView llamada con:', viewName);
+            document.getElementById('test-output').innerHTML = 'showView funcionando: ' + viewName;
+        }
+        
+        function openAddHotelModal() {
+            console.log('openAddHotelModal llamada');
+            document.getElementById('test-output').innerHTML = 'openAddHotelModal funcionando';
+        }
+        
+        function startFullScraping() {
+            console.log('startFullScraping llamada');
+            document.getElementById('test-output').innerHTML = 'startFullScraping funcionando';
+        }
+        
+        console.log('Todas las funciones definidas correctamente');
+    </script>
+</body>
+</html>

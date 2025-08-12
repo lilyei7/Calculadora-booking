@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Monitor Pro - Test Limpio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Navigation Sidebar -->
+    <div class="fixed left-0 top-0 h-full w-64 bg-gray-800 border-r border-gray-700 p-4">
+        <div class="flex items-center space-x-3 mb-8">
+            <i class="bi bi-building text-blue-500 text-2xl"></i>
+            <h1 class="text-xl font-bold">Hotel Monitor</h1>
+        </div>
+        
+        <nav class="space-y-2">
+            <a href="#" onclick="showView('dashboard')" class="nav-link flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" onclick="showView('precios')" class="nav-link flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200">
+                <i class="bi bi-graph-up"></i>
+                <span>Precios</span>
+            </a>
+            <a href="#" onclick="showView('hoteles')" class="nav-link flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200">
+                <i class="bi bi-building"></i>
+                <span>Hoteles</span>
+            </a>
+            <a href="#" onclick="showView('admin')" class="nav-link flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200">
+                <i class="bi bi-gear"></i>
+                <span>Administracion</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view-content">
+            <h2 class="text-2xl font-bold mb-6">Dashboard Principal</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold mb-2">Hoteles Activos</h3>
+                    <p class="text-3xl font-bold text-blue-500">12</p>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold mb-2">Consultas Hoy</h3>
+                    <p class="text-3xl font-bold text-green-500">450</p>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold mb-2">Precio Promedio</h3>
+                    <p class="text-3xl font-bold text-yellow-500">$85</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="admin-view" class="view-content hidden">
+            <h2 class="text-2xl font-bold mb-6">Panel de Administracion</h2>
+            <div class="space-y-6">
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold mb-4">Gestión de Hoteles</h3>
+                    <div class="space-x-4">
+                        <button onclick="openAddHotelModal()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="bi bi-plus-circle mr-2"></i>
+                            Agregar Hotel
+                        </button>
+                        <button onclick="editHotel(1)" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="bi bi-pencil mr-2"></i>
+                            Editar Hotel 1
+                        </button>
+                        <button onclick="deleteHotel(1)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="bi bi-trash mr-2"></i>
+                            Eliminar Hotel 1
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-lg font-semibold mb-4">Acciones del Sistema</h3>
+                    <div class="space-x-4">
+                        <button onclick="startFullScraping()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="bi bi-arrow-clockwise mr-2"></i>
+                            Scraping 20 Dias
+                        </button>
+                        <button onclick="resetDatabase()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="bi bi-exclamation-triangle mr-2"></i>
+                            Reset Completo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Views -->
+        <div id="precios-view" class="view-content hidden">
+            <h2 class="text-2xl font-bold mb-6">Gestion de Precios</h2>
+            <p>Vista de precios - funcionalidad en desarrollo</p>
+        </div>
+
+        <div id="hoteles-view" class="view-content hidden">
+            <h2 class="text-2xl font-bold mb-6">Lista de Hoteles</h2>
+            <p>Vista de hoteles - funcionalidad en desarrollo</p>
+        </div>
+    </div>
+
+    <!-- JavaScript External File -->
+    <script src="/static/simple_js.js"></script>
+</body>
+</html>

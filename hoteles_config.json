@@ -1,0 +1,16 @@
+{
+  "configuracion_global": {
+    "intervalo_minutos": 5,
+    "margen_ganancia": 25,
+    "dias_scraping_defecto": 20
+  },
+  "hoteles": [
+    {
+      "id": "hotel_1_1754941465",
+      "nombre": "Lindas Suites Eugenio Sue",
+      "url": "https://www.booking.com/hotel/mx/lindas-suites-eugenio-sue.es.html",
+      "ubicacion": "Polanco, CDMX",
+      "activo": true
+    }
+  ]
+}
